@@ -3,19 +3,221 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>I AM SORRY!❤️‍🩹</title>
+    <title>I'm So Sorry</title>
+    <style>
+        :root {
+            --bg-pink: #ffeef2;
+            --heart-pink: #ffb7c5;
+            --sorry-yellow: #ffd700;
+            --boy-skin: #ffe0bd;
+            --tulip-pink: #ff6b81;
+            --tulip-yellow: #feca57;
+            --tulip-purple: #a29bfe;
+        }
+
+        body, html {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            background-color: var(--bg-pink);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        .hearts-container {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        .heart {
+            position: absolute;
+            background-color: var(--heart-pink);
+            width: 20px;
+            height: 20px;
+            transform: rotate(-45deg);
+            opacity: 0.6;
+            animation: float 10s infinite linear;
+        }
+
+        .heart::before, .heart::after {
+            content: "";
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            background-color: var(--heart-pink);
+            border-radius: 50%;
+        }
+
+        .heart::before { top: -10px; left: 0; }
+        .heart::after { left: 10px; top: 0; }
+
+        @keyframes float {
+            0% { transform: translateY(110vh) rotate(-45deg) scale(0.5); opacity: 0; }
+            50% { opacity: 0.7; }
+            100% { transform: translateY(-10vh) rotate(-45deg) scale(1.2); opacity: 0; }
+        }
+
+        .sidebar {
+            position: fixed;
+            top: 0;
+            height: 100%;
+            width: 60px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center; /* Changed to center to keep word together */
+            align-items: center;
+            font-weight: 900;
+            font-size: 2.5rem;
+            color: var(--sorry-yellow);
+            text-shadow: 2px 2px 0px rgba(0,0,0,0.05);
+            writing-mode: vertical-rl;
+            text-orientation: upright;
+            z-index: 5;
+            letter-spacing: 10px;
+        }
+
+        .left-sidebar { left: 20px; }
+        .right-sidebar { right: 20px; }
+
+        /* --- MOBILE RESPONSIVENESS --- */
+        @media (max-width: 600px) {
+            .sidebar {
+                font-size: 1.2rem; /* Smaller font for mobile */
+                width: 30px;
+                letter-spacing: 4px;
+            }
+            .left-sidebar { left: 5px; }
+            .right-sidebar { right: 5px; }
+            
+            .boy-container {
+                width: 220px; /* Smaller character for mobile */
+                height: 260px;
+            }
+            
+            .message-box {
+                padding: 15px 20px;
+                width: 75%;
+                margin-top: -10px;
+            }
+            
+            h1 { font-size: 1.4rem; }
+            p { font-size: 0.9rem; }
+        }
+
+        /* Main Content Container */
+        .content {
+            position: relative;
+            z-index: 10;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            text-align: center;
+        }
+
+        /* SVG Character Animations */
+        .boy-container {
+            width: 300px;
+            height: 350px;
+            animation: sway 4s infinite ease-in-out;
+        }
+
+        @keyframes sway {
+            0%, 100% { transform: translateY(0) rotate(-1deg); }
+            50% { transform: translateY(-10px) rotate(1deg); }
+        }
+
+        .tulip-group {
+            animation: bouquet-shake 3s infinite ease-in-out;
+            transform-origin: bottom center;
+        }
+
+        @keyframes bouquet-shake {
+            0%, 100% { transform: rotate(-3deg); }
+            50% { transform: rotate(3deg); }
+        }
+
+        .message-box {
+            background: white;
+            padding: 20px 40px;
+            border-radius: 30px;
+            box-shadow: 0 10px 25px rgba(255, 107, 129, 0.2);
+            border: 3px solid white;
+            max-width: 80%;
+        }
+
+        h1 { color: #ff4757; margin-bottom: 10px; }
+        p { color: #57606f; line-height: 1.5; }
+
+    </style>
 </head>
 <body>
-    <div class="c1">
+    <div class="hearts-container" id="hearts"></div>
+    <div class="sidebar left-sidebar">SORRY</div>
+    <div class="sidebar right-sidebar">SORRY</div>
 
-    n</div>
+    <div class="content">
+        <div class="boy-container">
+            <svg viewBox="0 0 200 240" xmlns="http://www.w3.org/2000/svg">
+                <ellipse cx="100" cy="230" rx="40" ry="10" fill="rgba(0,0,0,0.05)" />
+                
+                <rect x="75" y="140" width="50" height="70" rx="20" fill="#70a1ff" /> <!-- Shirt -->
+                <rect x="80" y="200" width="15" height="30" rx="5" fill="#2f3542" /> <!-- Left Leg -->
+                <rect x="105" y="200" width="15" height="30" rx="5" fill="#2f3542" /> <!-- Right Leg -->
+                
+                <rect x="60" y="145" width="20" height="40" rx="10" fill="var(--boy-skin)" transform="rotate(-30 70 145)" />
+                <rect x="120" y="145" width="20" height="40" rx="10" fill="var(--boy-skin)" transform="rotate(30 130 145)" />
 
-    <div class="c2">
+                <!-- Head -->
+                <circle cx="100" cy="100" r="45" fill="var(--boy-skin)" />
+                <path d="M55 90 Q100 50 145 90" fill="#57606f" /> <!-- Hair -->
+                <circle cx="85" cy="105" r="3" fill="#2f3542" /> <!-- Eye L -->
+                <circle cx="115" cy="105" r="3" fill="#2f3542" /> <!-- Eye R -->
+                <path d="M90 120 Q100 130 110 120" stroke="#ff4757" stroke-width="2" fill="none" stroke-linecap="round" /> <!-- Smile -->
+                <circle cx="75" cy="115" r="5" fill="#ffb7c5" opacity="0.4" /> <!-- Blush L -->
+                <circle cx="125" cy="115" r="5" fill="#ffb7c5" opacity="0.4" /> <!-- Blush R -->
 
+                <!-- Tulip Bouquet -->
+                <g class="tulip-group">
+                    <path d="M100 180 L90 150 M100 180 L100 145 M100 180 L110 150" stroke="#2ecc71" stroke-width="2" />
+                    <path d="M85 140 Q90 125 95 140 Q95 150 90 155 Q85 150 85 140" fill="var(--tulip-pink)" />
+                    <path d="M95 135 Q100 120 105 135 Q105 145 100 150 Q95 145 95 135" fill="var(--tulip-yellow)" />
+                    <path d="M105 140 Q110 125 115 140 Q115 150 110 155 Q105 150 105 140" fill="var(--tulip-purple)" />
+                    <rect x="85" y="160" width="30" height="15" rx="3" fill="white" stroke="#ff4757" stroke-width="1" />
+                    <text x="100" y="171" font-size="6" font-weight="bold" fill="#ff4757" text-anchor="middle">SORRY</text>
+                </g>
+            </svg>
+        </div>
+
+        <div class="message-box">
+            <h1>I'm Truly Very Sorryyyy!!!</h1>
+            <p>I didn't mean to hurt you and make you feel upset.<br> 
+            Please accept these flowers as a small sorry.<br>
+            You are my world, You are my light!</p>
+            <p><b>I LOVEEEEEE YOUUUUUUUUUUU<3</b></p>
+        </div>
     </div>
 
-    <div class="c3">
+    <script>
+        const container = document.getElementById('hearts');
+        const heartCount = 15;
 
-    </div>
+        for (let i = 0; i < heartCount; i++) {
+            const heart = document.createElement('div');
+            heart.className = 'heart';
+            const size = Math.random() * 12 + 8;
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.width = size + 'px';
+            heart.style.height = size + 'px';
+            heart.style.animationDuration = (Math.random() * 5 + 5) + 's';
+            heart.style.animationDelay = Math.random() * 5 + 's';
+            container.appendChild(heart);
+        }
+    </script>
 </body>
 </html>
